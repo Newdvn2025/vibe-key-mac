@@ -1,0 +1,100 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 '/path/to/home/Library/Application Support/VibeKey/integration/vibekey-hook'",
+            "timeout": 2,
+            "statusMessage": "Vibe Key lifecycle metadata"
+          }
+        ]
+      }
+    ]
+  }
+}

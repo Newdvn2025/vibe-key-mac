@@ -1,0 +1,14 @@
+/build*/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+**/.build/
+**/__pycache__/
+*.pyc
+*.pkg
+*.dmg
+*.bin
+.DS_Store
+.env*
+/logs/
+/.local-backups/

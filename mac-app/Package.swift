@@ -1,0 +1,3 @@
+// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(name: "VibeKey", platforms: [.macOS(.v14)], products: [.executable(name: "VibeKey", targets: ["VibeKey"]), .executable(name: "VibeKeyHook", targets: ["VibeKeyHook"])], targets: [.target(name: "VibeKeyCore"), .executableTarget(name: "VibeKeyHook", dependencies: ["VibeKeyCore"]), .executableTarget(name: "VibeKey", dependencies: ["VibeKeyCore"]), .testTarget(name: "VibeKeyCoreTests", dependencies: ["VibeKeyCore"]), .testTarget(name: "VibeKeyRuntimeTests", dependencies: ["VibeKey", "VibeKeyCore"])], swiftLanguageModes: [.v5])

@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Fail-open Codex lifecycle bridge. Persist only allowlisted metadata, never content."""
+import fcntl
+import hashlib
+import json
+import os
+import sys
+import time
+
+EVENTS = {'SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse',
+          'PermissionRequest', 'Stop', 'Interrupt', 'SessionEnd'}
+
+
+def normalize(data):
+    if not isinstance(data, dict):
+        return None
+    event = data.get('hook_event_name')
+    session = data.get('session_id') or data.get('thread_id')
+    if event not in EVENTS or not isinstance(session, str) or not session:
+        return None
+    # Subagent activity is not the main thread completing a turn.
+    if data.get('agent_id') or data.get('is_subagent'):
+        return None
+    digest = lambda value: hashlib.sha256(value.encode('utf-8')).hexdigest()[:32]
+    turn = data.get('turn_id')
+    return dict(event=event, session=digest(session),
+                turn=digest(turn) if isinstance(turn, str) and turn else None,
+                timestamp=time.time())
+
+
+def main():
+    try:
+        raw = sys.stdin.buffer.read(1048577)
+        if len(raw) > 1048576:
+            return
+        record = normalize(json.loads(raw))
+        if record is None:
+            return
+        path = os.environ.get('VIBEKEY_EVENTS') or os.path.expanduser('~/.vibekey/events.jsonl')
+        os.makedirs(os.path.dirname(os.path.abspath(path)), mode=0o700, exist_ok=True)
+        with open(path + '.lock', 'a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            # Bounded log; the app detects file identity changes after rotation.
+            if os.path.exists(path) and os.path.getsize(path) > 4194304:
+                os.replace(path, path + '.previous')
+            fd = os.open(path, os.O_APPEND | os.O_WRONLY | os.O_CREAT, 0o600)
+            try:
+                os.write(fd, (json.dumps(record, separators=(',', ':')) + '\n').encode())
+            finally:
+                os.close(fd)
+    except Exception:
+        # Observability must never block, print context into, or fail an AI turn.
+        return
+
+
+if __name__ == '__main__':
+    main()
